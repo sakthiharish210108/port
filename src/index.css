@@ -226,20 +226,20 @@ html:not(.dark) .hero-reference-wordmark {
   animation: float-chip-a 5.2s ease-in-out infinite;
 }
 
-/* Video edge feathering mask so portrait blends straight into dark-red glow */
+/* Seamless portrait mask: feathers ALL 4 edges smoothly to 0% so NO rectangle frame ever shows */
 .hero-portrait-mask {
-  -webkit-mask-image: radial-gradient(
-    ellipse 72% 84% at 50% 42%,
-    rgba(0, 0, 0, 1) 44%,
-    rgba(0, 0, 0, 0.72) 66%,
-    rgba(0, 0, 0, 0) 97%
-  );
-  mask-image: radial-gradient(
-    ellipse 72% 84% at 50% 42%,
-    rgba(0, 0, 0, 1) 44%,
-    rgba(0, 0, 0, 0.72) 66%,
-    rgba(0, 0, 0, 0) 97%
-  );
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 22%, black 78%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 14%, black 74%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 22%, black 78%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 14%, black 74%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.hero-video-grade {
+  filter: contrast(1.22) brightness(0.84) saturate(1.06);
 }
 
 @media (prefers-reduced-motion: reduce) {

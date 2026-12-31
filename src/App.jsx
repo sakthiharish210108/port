@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
-import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Experience from './components/Experience';
@@ -41,7 +40,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FAF4F5] text-[#1F0B0E] dark:bg-[#16080A] dark:text-[#F3F4F6] overflow-x-clip">
-      <Preloader />
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />
@@ -62,7 +60,7 @@ export default function App() {
         title={`WhatsApp: ${profileData.links.whatsappDisplay}`}
         className="group fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 rounded-full border border-[#FF2442]/50 bg-[#260D14]/92 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition hover:bg-[#FF2442] hover:border-[#FF2442] hover:scale-105"
       >
-        <MessageCircle className="h-4 w-4 text-[#FF2442] group-hover:text-white" />
+        <MessageCircle className="h-4 w-4 text-[#FF2442] group-hover:text-white transition-colors" />
         <span className="hidden sm:inline">WhatsApp</span>
       </a>
 

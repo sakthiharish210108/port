@@ -313,11 +313,12 @@ export default function Contact() {
                     loop
                     muted
                     playsInline
-                    preload="metadata"
+                    preload="auto"
                     onError={() => setSuitVideoFailed(true)}
-                    className="h-full w-full object-cover object-[50%_22%] scale-[1.03]"
+                    className="hero-video-grade h-full w-full object-cover object-[50%_22%] scale-[1.03]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_85%_85%_at_50%_38%,transparent_50%,rgba(22,8,10,0.82)_100%)]" />
+                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_78%_at_50%_38%,rgba(255,36,66,0.05)_0%,rgba(92,16,36,0.52)_72%,rgba(22,8,10,0.92)_100%)] mix-blend-color" />
+                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_85%_85%_at_50%_38%,transparent_48%,rgba(22,8,10,0.86)_100%)]" />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#16080A] via-[#16080A]/65 to-transparent" />
                   <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-2">
                     <div>

@@ -14,7 +14,6 @@ import {
 import { profileData } from '../data/portfolioData';
 
 const floatingChips = [
-  // Left diagonal arc (outer high -> inner low)
   {
     id: 'degree',
     label: 'AI & Data Science',
@@ -41,12 +40,11 @@ const floatingChips = [
     label: 'Projects',
     href: '#projects',
     icon: Layers,
-    pos: 'left-[22%] xl:left-[26%] top-[73%]',
+    pos: 'left-[20%] xl:left-[24%] top-[73%]',
     rot: '-3deg',
     scale: 'scale-105 opacity-100',
     delay: '1.4s',
   },
-  // Right diagonal arc (outer high -> inner low)
   {
     id: 'skills',
     label: 'Skills',
@@ -62,7 +60,7 @@ const floatingChips = [
     label: 'Certificates',
     href: '#certifications',
     icon: Award,
-    pos: 'right-[16%] xl:right-[20%] top-[69%]',
+    pos: 'right-[15%] xl:right-[19%] top-[69%]',
     rot: '4deg',
     scale: 'scale-105 opacity-100',
     delay: '1.1s',
@@ -72,7 +70,7 @@ const floatingChips = [
     label: 'Journey',
     href: '#experience',
     icon: Star,
-    pos: 'right-[24%] xl:right-[27%] top-[79%]',
+    pos: 'right-[23%] xl:right-[26%] top-[79%]',
     rot: '3deg',
     scale: 'scale-95 opacity-92',
     delay: '1.8s',
@@ -88,64 +86,70 @@ export default function Hero() {
     offset: ['start start', 'end start'],
   });
 
-  const videoY = useTransform(scrollYProgress, [0, 1], [0, 42]);
-  const wordmarkY = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const videoY = useTransform(scrollYProgress, [0, 1], [0, 36]);
+  const wordmarkY = useTransform(scrollYProgress, [0, 1], [0, -24]);
 
   return (
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex min-h-screen flex-col items-center justify-end overflow-hidden pt-20 pb-10 px-4 sm:px-6 bg-[#FAF4F5] dark:bg-[#16080A]"
+      className="relative flex min-h-screen flex-col items-center justify-end overflow-hidden pt-16 pb-10 px-4 sm:px-6 bg-[#FAF4F5] dark:bg-[#16080A]"
     >
-      {/* Dramatic full-bleed Dark Red / Wine Red / Neon Red studio glow (like reference) */}
+      {/* Full-bleed Dark Red / Wine Red / Neon Red studio glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_68%_at_50%_42%,rgba(143,40,65,0.28)_0%,rgba(250,244,245,0)_72%)] dark:bg-[radial-gradient(ellipse_80%_72%_at_50%_38%,rgba(180,28,58,0.58)_0%,rgba(90,14,32,0.45)_42%,rgba(22,8,10,0.98)_82%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_72%_at_50%_38%,rgba(143,40,65,0.22)_0%,rgba(250,244,245,0)_74%)] dark:bg-[radial-gradient(ellipse_82%_74%_at_50%_36%,rgba(170,22,52,0.52)_0%,rgba(74,12,26,0.48)_44%,rgba(22,8,10,0.98)_82%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[34%] left-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[min(92vw,760px)] rounded-full bg-[#FF2442]/18 dark:bg-[#FF2442]/24 blur-[125px]"
+        className="pointer-events-none absolute top-[34%] left-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[min(92vw,780px)] rounded-full bg-[#FF2442]/16 dark:bg-[#FF2442]/22 blur-[130px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#FAF4F5] via-[#FAF4F5]/75 dark:from-[#16080A] dark:via-[#16080A]/82 to-transparent z-20"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#FAF4F5] via-[#FAF4F5]/75 dark:from-[#16080A] dark:via-[#16080A]/86 to-transparent z-20"
       />
 
-      {/* MAIN COMPOSITION: Giant full-width gradient Name behind centered portrait */}
-      <div className="relative z-10 flex w-full max-w-[1600px] flex-1 flex-col items-center justify-center min-h-[500px] sm:min-h-[580px] lg:min-h-[640px]">
-        {/* Giant edge-to-edge SAKTHIHARISH behind the shoulders */}
+      {/* MAIN COMPOSITION: Giant full-width gradient Name + Seamless Video */}
+      <div className="relative z-10 flex w-full max-w-[1600px] flex-1 flex-col items-center justify-center min-h-[480px] sm:min-h-[560px] lg:min-h-[620px]">
+        {/* Giant edge-to-edge SAKTHIHARISH behind the portrait */}
         <motion.div
           style={{ y: wordmarkY }}
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-[31%] sm:top-[28%] lg:top-[25%] flex items-center justify-center select-none z-0"
+          className="pointer-events-none absolute inset-x-0 top-[29%] sm:top-[26%] lg:top-[24%] flex items-center justify-center select-none z-0"
         >
-          <span className="hero-reference-wordmark font-display font-extrabold uppercase leading-[0.88] tracking-[-0.02em] text-[clamp(2.9rem,12.2vw,12.6rem)] whitespace-nowrap">
+          <span className="hero-reference-wordmark font-display font-extrabold uppercase leading-[0.88] tracking-[-0.02em] text-[clamp(2.85rem,12.2vw,12.6rem)] whitespace-nowrap">
             {profileData.wordmark}
           </span>
         </motion.div>
 
-        {/* Centered Standing Portrait Video (blends cleanly with zero box border) */}
+        {/* Instant Seamless Video (NO border box, NO opacity wait, ALL 4 edges feathered + wine-red tint grade) */}
         <motion.div
           style={{ y: videoY }}
-          initial={{ opacity: 0, y: 24, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
-          className="relative z-10 mt-6 sm:mt-8 flex items-end justify-center w-[285px] sm:w-[360px] md:w-[410px] lg:w-[440px] h-[400px] sm:h-[490px] md:h-[540px] lg:h-[580px]"
+          className="relative z-10 mt-2 sm:mt-4 flex items-end justify-center w-[300px] sm:w-[390px] md:w-[440px] lg:w-[470px] h-[410px] sm:h-[500px] md:h-[550px] lg:h-[590px]"
         >
           {!videoFailed ? (
-            <video
-              src={profileData.assets.heroVideo}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              onError={() => setVideoFailed(true)}
-              className="hero-portrait-mask h-full w-full object-cover object-[50%_14%] scale-[1.08] drop-shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
-            />
+            <div className="hero-portrait-mask relative h-full w-full">
+              <video
+                src={profileData.assets.heroVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                fetchPriority="high"
+                onError={() => setVideoFailed(true)}
+                className="hero-video-grade h-full w-full object-cover object-[50%_14%] scale-[1.06]"
+              />
+              {/* Subtle Wine-Red color-wash shifts cold gray studio haze straight into our Dark/Wine Red theme */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_70%_at_50%_40%,rgba(255,36,66,0.06)_0%,rgba(92,16,36,0.58)_68%,rgba(22,8,10,0.94)_100%)] mix-blend-color"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_64%_at_50%_40%,transparent_44%,rgba(22,8,10,0.88)_86%,rgba(22,8,10,1)_100%)]"
+              />
+            </div>
           ) : (
             <div className="flex h-[320px] w-[280px] flex-col items-center justify-center rounded-3xl border border-[#8F2841]/35 bg-[#260D14]/85 p-8 text-center">
               <Sparkles className="h-10 w-10 text-[#FF2442] mb-3" />
@@ -156,7 +160,7 @@ export default function Hero() {
           )}
         </motion.div>
 
-        {/* Desktop Floating Diagonal Pills Around Portrait (matching reference) */}
+        {/* Desktop Floating Diagonal Pills Around Portrait */}
         <div className="hidden lg:block pointer-events-none absolute inset-0 z-25">
           {floatingChips.map((chip) => {
             const Icon = chip.icon;
@@ -183,13 +187,8 @@ export default function Hero() {
       </div>
 
       {/* Bottom Centered Role Headline & Subtle Degree Tag + Compact CTAs */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-        className="relative z-30 -mt-12 sm:-mt-16 flex max-w-3xl flex-col items-center text-center"
-      >
-        <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#1F0B0E] dark:text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.6)]">
+      <div className="relative z-30 -mt-12 sm:-mt-16 flex max-w-3xl flex-col items-center text-center">
+        <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#1F0B0E] dark:text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)]">
           AI &amp; Product Development Intern
         </h1>
 
@@ -203,7 +202,7 @@ export default function Hero() {
           </span>
         </div>
 
-        {/* Mobile / Tablet Diagonal-feel Quick Chips */}
+        {/* Mobile / Tablet Quick Chips */}
         <div className="mt-4 flex lg:hidden flex-wrap items-center justify-center gap-2">
           {floatingChips.slice(0, 5).map((chip) => {
             const Icon = chip.icon;
@@ -240,7 +239,7 @@ export default function Hero() {
             WhatsApp Call
           </a>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
