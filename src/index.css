@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-matte: #16080a;
+  --color-matte-elevated: #260d14;
+  --color-wine-ui: #8f2841;
+  --color-neon-red: #ff2442;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    background-color: #FAF4F5;
+    color: #16080A;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  html.dark body {
+    background-color: #16080A;
+    color: #f3f4f6;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(143, 40, 65, 0.55);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 36, 66, 0.85);
+}
+
+/* Subtle architectural grid background */
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(143, 40, 65, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(143, 40, 65, 0.12) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Video edge feathering mask so there is never a hard rectangle border */
+.hero-video-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 74% 82% at 50% 44%,
+    rgba(0, 0, 0, 1) 46%,
+    rgba(0, 0, 0, 0.72) 68%,
+    rgba(0, 0, 0, 0) 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 74% 82% at 50% 44%,
+    rgba(0, 0, 0, 1) 46%,
+    rgba(0, 0, 0, 0.72) 68%,
+    rgba(0, 0, 0, 0) 98%
+  );
+}
+
+/* Soft giant hero display name glow */
+.hero-wordmark-glow {
+  text-shadow:
+    0 0 28px rgba(255,36,66, 0.34),
+    0 0 72px rgba(255,36,66, 0.16);
+}
+
+html:not(.dark) .hero-wordmark-glow {
+  text-shadow:
+    0 0 24px rgba(255, 36, 66, 0.18),
+    0 0 56px rgba(143, 40, 65, 0.16);
+}
+
+/* Hide scrollbars cleanly for horizontal mobile carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Electric Blue range slider */
+input[type="range"].electric-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].electric-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #FF2442;
+  border: 3px solid #16080A;
+  box-shadow: 0 0 0 4px rgba(255,36,66, 0.24), 0 0 18px rgba(255,36,66, 0.55);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+html:not(.dark) input[type="range"].electric-slider::-webkit-slider-thumb {
+  border-color: #ffffff;
+}
+
+input[type="range"].electric-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].electric-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #FF2442;
+  border: 3px solid #16080A;
+  box-shadow: 0 0 0 4px rgba(255,36,66, 0.24), 0 0 18px rgba(255,36,66, 0.55);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+html:not(.dark) input[type="range"].electric-slider::-moz-range-thumb {
+  border-color: #ffffff;
+}
+
+@keyframes name-light-to-dark {
+  0% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 28px rgba(255, 36, 66, 0.55));
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 12px rgba(143, 40, 65, 0.45));
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 28px rgba(255, 36, 66, 0.55));
+  }
+}
+
+.hero-name-sweep {
+  background: linear-gradient(
+    90deg,
+    #fff4f6 0%,
+    #ff4d67 24%,
+    #ff2442 46%,
+    #7f1d32 72%,
+    #360c16 90%,
+    #ff4d67 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.72;
+  animation: name-light-to-dark 4.6s ease-in-out infinite;
+}
+
+html:not(.dark) .hero-name-sweep {
+  background: linear-gradient(
+    90deg,
+    #ff2442 0%,
+    #9f1239 38%,
+    #3d0c19 72%,
+    #ff2442 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.34;
+}
+
+.hero-reference-wordmark {
+  background: linear-gradient(
+    180deg,
+    #fff7f8 0%,
+    #ffd1d8 32%,
+    #ff3d5a 68%,
+    #7f1d32 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 36px rgba(255, 36, 66, 0.42));
+}
+
+html:not(.dark) .hero-reference-wordmark {
+  background: linear-gradient(
+    180deg,
+    #1f0b0e 0%,
+    #7f1d32 48%,
+    #ff2442 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(255, 36, 66, 0.22));
+}
+
+@keyframes float-chip-a {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--chip-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-7px) rotate(var(--chip-rot, 0deg));
+  }
+}
+
+.floating-diagonal-chip {
+  animation: float-chip-a 5.2s ease-in-out infinite;
+}
+
+/* Video edge feathering mask so portrait blends straight into dark-red glow */
+.hero-portrait-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 84% at 50% 42%,
+    rgba(0, 0, 0, 1) 44%,
+    rgba(0, 0, 0, 0.72) 66%,
+    rgba(0, 0, 0, 0) 97%
+  );
+  mask-image: radial-gradient(
+    ellipse 72% 84% at 50% 42%,
+    rgba(0, 0, 0, 1) 44%,
+    rgba(0, 0, 0, 0.72) 66%,
+    rgba(0, 0, 0, 0) 97%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-diagonal-chip {
+    animation: none;
+  }
+}
+
+/* Equalizer keyframes */
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  animation: eq-bar 0.9s ease-in-out infinite;
+}
+.eq-bar-2 {
+  animation: eq-bar 0.68s ease-in-out 0.15s infinite;
+}
+.eq-bar-3 {
+  animation: eq-bar 1.05s ease-in-out 0.3s infinite;
+}
+.eq-bar-4 {
+  animation: eq-bar 0.78s ease-in-out 0.45s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .eq-bar-1, .eq-bar-2, .eq-bar-3, .eq-bar-4 {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+}
