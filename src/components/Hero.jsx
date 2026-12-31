@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowDownRight,
@@ -79,7 +79,18 @@ const floatingChips = [
 
 export default function Hero() {
   const sectionRef = useRef(null);
+  const videoRef = useRef(null);
   const [videoFailed, setVideoFailed] = useState(false);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = true;
+    const playPromise = el.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -130,6 +141,7 @@ export default function Hero() {
           {!videoFailed ? (
             <div className="hero-portrait-mask relative h-full w-full">
               <video
+                ref={videoRef}
                 src={profileData.assets.heroVideo}
                 autoPlay
                 loop
